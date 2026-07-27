@@ -8,6 +8,11 @@ Multi-agent system for writing new research grant proposals or tailoring existin
 
 **Mode B** — Take an existing proposal (e.g. a rejected draft) and adapt it to a new funding call.
 
+## Requirements
+
+- **Python 3.11+** (for DOCX export and linting scripts)
+- **python-docx** — `pip install python-docx` (required for DOCX output)
+
 ## Quick Start
 
 ### 1. Load the orchestrator agent
