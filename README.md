@@ -72,7 +72,8 @@ The orchestrator will:
 5. **Merge sections** — combine into a single coherent proposal
 6. **Validate** — check evidence binding (scientific-writing linter), prose quality (WRITING.md), page limits, formatting
 7. **Quality refine** — launch the quality-refinement subagent to strip em dashes, remove AI-sounding phrases, fix grammar, and sanity-check completeness. Produces `output/refinement_report.md`
-8. **Present the draft** for your review
+8. **Build DOCX** — run the DOCX export script to produce a Word file for portal submission
+9. **Present the draft** for your review
 
 ### 4. Review and refine
 
@@ -224,12 +225,6 @@ mkdir -p ~/.config/opencode/skills
 ln -s /path/to/quality-refinement-subagent ~/.config/opencode/skills/quality-refinement-subagent
 ```
 
-**For other AI assistants**: Load the skill by pointing to the SKILL.md path:
-
-```
-Load the skill at ./quality-refinement-subagent/SKILL.md
-```
-
 ## Tips
 
 - **Provide Google Scholar URLs** for better team synergy analysis. The subagent cross-references publications and identifies co-authorships automatically.
@@ -237,4 +232,5 @@ Load the skill at ./quality-refinement-subagent/SKILL.md
 - **Specify page limits** if the call doesn't state them explicitly, so the budget and approach subagents can scope appropriately.
 - **Review the reference audit** — the references subagent validates every DOI/PMID and flags any that fail to resolve.
 - **Review the refinement report** — it tells you exactly what changed and why. If the subagent removed something you want to keep, you can restore it from the original.
+- **DOCX is auto-built** by the orchestrator after quality refinement. Install `python-docx` if missing: `pip install python-docx`.
 - The system uses `scientific-writing` scripts for final linting. Run `python3 scientific-writing/scripts/lint_manuscript.py output/proposal_final.md` manually if needed.

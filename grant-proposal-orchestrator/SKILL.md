@@ -94,7 +94,8 @@ Use the `Task` tool to launch subagents. Each subagent is defined as a SKILL.md 
 4. Run `scientific-writing/scripts/lint_manuscript.py` for basic compliance
 5. Verify page limits and formatting
 6. **Launch `quality-refinement-subagent`** — screens for em dashes, AI phrases, grammar issues, and sanity-checks completeness. Produces `output/refinement_report.md` and `*_refined.md`
-7. Ask user for final review
+7. **Build DOCX** — run `python3 scripts/build_docx.py <proposal_refined.md>` to produce a Word document for portal submission
+8. Ask user for final review
 
 ## Workflow
 
@@ -116,7 +117,8 @@ Use the `Task` tool to launch subagents. Each subagent is defined as a SKILL.md 
 6. Merge → full proposal
 7. Validate + lint
 8. **Quality refinement** (em dash audit, AI phrase removal, grammar pass, sanity check)
-9. Present to user for review
+9. **Build DOCX** from refined markdown
+10. Present to user for review
 ```
 
 ### Tailor Existing Proposal (Mode B)
@@ -136,7 +138,8 @@ Use the `Task` tool to launch subagents. Each subagent is defined as a SKILL.md 
 8. Merge KEEP sections + REVISED sections + ADD sections
 9. Validate + lint
 10. **Quality refinement** (em dash audit, AI phrase removal, grammar pass, sanity check)
-11. Present to user for review
+11. **Build DOCX** from refined markdown
+12. Present to user for review
 ```
 
 ## Quality Control
